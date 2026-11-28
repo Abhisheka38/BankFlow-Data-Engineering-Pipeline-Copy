@@ -180,3 +180,67 @@ Bronze CSV → Silver Parquet → PostgreSQL Silver → Dimensional Warehouse �
 ![Warehouse Validation](docs/evidence/day06_validation.png)
 
 Detailed documentation: [Day 6 – Data Warehousing](docs/day06_data_warehouse.md)
+
+## Day 7 – Gold Layer & Business Analytics
+
+Implemented a business-ready Gold layer using PostgreSQL, SQL and Python to support banking analytics and future Power BI reporting.
+
+### Gold Layer Features
+
+- Seven business-oriented data marts
+- Executive banking KPIs
+- Branch performance ranking
+- Rule-based customer segmentation
+- Monthly transaction trend analysis
+- Month-over-month growth calculations
+- Loan portfolio analytics
+- Fixed deposit and account portfolio analytics
+- Monthly payment monitoring
+- Power BI-ready reporting views
+- Transactional Gold loading
+- Pre-commit financial reconciliation
+- Warehouse-to-Gold data lineage
+- Automated data quality testing
+
+### Gold Components
+
+| Component | Count |
+|---|---:|
+| Business data marts | 7 |
+| Reporting views | 7 |
+| Load history tables | 1 |
+| Gold validation rules | 20 |
+| Gold integration tests | 29 |
+
+### Running the Gold Pipeline
+
+```bash
+python -m src.gold.init_gold
+python -m src.gold.load_gold
+python -m src.validation.validate_gold
+python -m pytest tests/test_gold.py -v
+```
+
+### Gold Layer Evidence
+
+#### Database Structure
+
+![Gold Database Structure](docs/evidence/day07_gold_structure.png)
+
+#### Executive Banking KPIs
+
+![Executive KPIs](docs/evidence/day07_executive_kpis.png)
+
+#### Customer Segmentation
+
+![Customer Segmentation](docs/evidence/day07_customer_segmentation.png)
+
+#### Monthly Transaction Analytics
+
+![Monthly Transactions](docs/evidence/day07_monthly_transactions.png)
+
+#### Gold Layer Validation
+
+![Gold Validation](docs/evidence/day07_gold_validation.png)
+
+Detailed documentation: [Day 7 – Gold Layer](docs/day07_gold_layer.md)
