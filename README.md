@@ -244,3 +244,76 @@ python -m pytest tests/test_gold.py -v
 ![Gold Validation](docs/evidence/day07_gold_validation.png)
 
 Detailed documentation: [Day 7 – Gold Layer](docs/day07_gold_layer.md)
+
+## Day 8 – Incremental Data Loading and CDC
+
+Implemented an isolated incremental processing module using Python and PostgreSQL to demonstrate efficient change-based data loading and historical banking data management.
+
+### Incremental Processing Features
+
+- SHA-256 record hashing
+- New and modified record detection
+- PostgreSQL UPSERT
+- Unchanged record skipping
+- Batch-based processing checkpoints
+- Event-time watermark monitoring
+- SCD Type 2 customer history
+- Historical account balance snapshots
+- Snapshot-based CDC event tracking
+- Late-arriving transaction handling
+- Transactional loading and rollback
+- Idempotent batch processing
+- Automated data quality validation
+
+### Incremental Components
+
+| Component | Count |
+|---|---:|
+| Incremental database tables | 7 |
+| Analytical views | 4 |
+| Validation rules | 20 |
+| Automated tests | 35 |
+
+### Running the Incremental Pipeline
+
+```bash
+python -m src.incremental.init_incremental
+
+python -m src.incremental.load_incremental
+
+python -m src.incremental.load_incremental --simulate
+
+python -m src.validation.validate_incremental
+
+python -m pytest tests/test_incremental.py -v
+```
+
+The baseline and simulation commands use one fixed Silver source snapshot. Replaying an already processed batch does not create duplicate records.
+
+### Incremental Processing Evidence
+
+#### Database Structure
+
+![Incremental Database Structure](docs/evidence/day08_database_structure.png)
+
+#### Incremental Loading
+
+![Incremental Loading](docs/evidence/day08_incremental_loading.png)
+
+#### SCD Type 2 Customer History
+
+![SCD Type 2](docs/evidence/day08_scd_type2.png)
+
+#### Change Data Capture Events
+
+![CDC Events](docs/evidence/day08_cdc_events.png)
+
+#### Processing Watermarks
+
+![Watermarks](docs/evidence/day08_watermarks.png)
+
+#### Incremental Validation
+
+![Incremental Validation](docs/evidence/day08_validation.png)
+
+Detailed documentation: [Day 8 – Incremental Loading](docs/day08_incremental_loading.md)
