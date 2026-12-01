@@ -317,3 +317,89 @@ The baseline and simulation commands use one fixed Silver source snapshot. Repla
 ![Incremental Validation](docs/evidence/day08_validation.png)
 
 Detailed documentation: [Day 8 – Incremental Loading](docs/day08_incremental_loading.md)
+
+## Day 9 – Apache Airflow Orchestration
+
+Implemented Apache Airflow to automate, schedule and monitor the BankFlow end-to-end banking data engineering pipeline.
+
+### Orchestration Features
+
+- Automated Bronze, Silver, Warehouse and Gold processing
+- DAG-based task dependency management
+- Data quality validation gates
+- BashOperator and PythonOperator integration
+- Retry policies and exponential backoff
+- Cron-based scheduling
+- Task execution timeouts
+- Shared resource pools
+- Airflow Variables and Connections
+- XCom metadata handling
+- Execution monitoring and task logs
+- Automated DAG testing
+
+### Implemented DAGs
+
+| DAG | Tasks |
+|---|---:|
+| Main Banking ETL | 19 |
+| Incremental Validation | 5 |
+| Retry Demonstration | 2 |
+| Total | 26 |
+
+### Installation
+
+```bash
+bash orchestration/scripts/setup_airflow.sh
+```
+
+### Start Airflow
+
+```bash
+bash orchestration/scripts/start_airflow.sh
+```
+
+Open the Airflow web interface at http://localhost:8080.
+
+### Configure Airflow
+
+```bash
+source orchestration/scripts/airflow_env.sh
+
+airflow variables set bankflow_environment development
+
+airflow pools set bankflow_pipeline 1 "BankFlow execution pool"
+```
+
+### Run DAG Tests
+
+```bash
+python -m pytest orchestration/tests/ -v
+```
+
+### Airflow Orchestration Evidence
+
+#### Pipeline DAGs
+
+![BankFlow DAGs](docs/evidence/day09_dag_list.png)
+
+#### ETL Workflow
+
+![ETL DAG](docs/evidence/day09_etl_graph.png)
+
+#### Successful Pipeline Execution
+
+![ETL Success](docs/evidence/day09_etl_success.png)
+
+#### Incremental Validation
+
+![Incremental Validation](docs/evidence/day09_incremental_dag.png)
+
+#### Automatic Retry Recovery
+
+![Retry Success](docs/evidence/day09_retry_success.png)
+
+#### Automated DAG Testing
+
+![DAG Tests](docs/evidence/day09_dag_tests.png)
+
+Detailed documentation: [Day 9 – Apache Airflow Orchestration](docs/day09_airflow_orchestration.md)

@@ -1,0 +1,67 @@
+{
+    "check_database": [
+        "-m",
+        "src.database.connection"
+    ],
+    "generate_data": [
+        "src/ingestion/generate_data.py"
+    ],
+    "ingest_bronze": [
+        "src/ingestion/ingest.py"
+    ],
+    "validate_bronze": [
+        "-m",
+        "src.validation.validate_bronze"
+    ],
+    "profile_data": [
+        "src/preprocessing/profile_data.py"
+    ],
+    "transform_silver": [
+        "-m",
+        "src.transformation.run_silver"
+    ],
+    "validate_silver": [
+        "-m",
+        "src.validation.validate_silver"
+    ],
+    "initialize_database": [
+        "-m",
+        "src.database.init_db"
+    ],
+    "load_postgresql": [
+        "-m",
+        "src.loading.load_silver"
+    ],
+    "validate_database": [
+        "-m",
+        "src.validation.validate_database"
+    ],
+    "refresh_analytics": [
+        "-m",
+        "src.database.refresh_analytics"
+    ],
+    "validate_analytics": [
+        "-m",
+        "src.validation.validate_analytics"
+    ],
+    "load_warehouse": [
+        "-m",
+        "src.warehouse.load_warehouse"
+    ],
+    "validate_warehouse": [
+        "-m",
+        "src.validation.validate_warehouse"
+    ],
+    "load_gold": [
+        "-m",
+        "src.gold.load_gold"
+    ],
+    "validate_gold": [
+        "-m",
+        "src.validation.validate_gold"
+    ],
+    "validate_incremental": [
+        "-m",
+        "src.validation.validate_incremental"
+    ]
+}

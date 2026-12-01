@@ -253,3 +253,26 @@ data/processed/*
 # IDE
 .vscode/
 .idea/
+
+.env
+.venv/
+__pycache__/
+*.py[cod]
+data/raw/*
+data/processed/*
+logs/
+*.log
+
+# Apache Airflow environments
+.airflow-venv/
+.airflow-home/
+
+# Airflow runtime files
+airflow.db
+airflow.db-shm
+airflow.db-wal
+airflow.cfg
+airflow-webserver.pid
+airflow-scheduler.pid
+standalone_admin_password.txt
+simple_auth_manager_passwords.json.generated
