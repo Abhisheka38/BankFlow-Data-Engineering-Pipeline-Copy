@@ -249,3 +249,84 @@ def test_etl_tasks_use_pipeline_pool(dag_bag):
         if task.task_id not in ("start", "end"):
 
             assert task.pool == "bankflow_pipeline"
+
+
+def test_spark_dag_exists(dag_bag):
+
+    assert "bankflow_spark_processing" in dag_bag.dags
+
+
+def test_spark_dag_task_count(dag_bag):
+
+    dag = dag_bag.dags["bankflow_spark_processing"]
+
+    assert len(dag.tasks) == 5
+
+
+def test_spark_dag_dependencies(dag_bag):
+
+    dag = dag_bag.dags["bankflow_spark_processing"]
+
+    assert (
+
+        "generate_large_data"
+
+        in dag.get_task(
+
+            "run_spark_pipeline"
+
+        ).upstream_task_ids
+
+    )
+
+    assert (
+
+        "run_spark_pipeline"
+
+        in dag.get_task(
+
+            "validate_spark"
+
+        ).upstream_task_ids
+
+    )
+
+
+def test_spark_dag_resource_configuration(dag_bag):
+
+    dag = dag_bag.dags["bankflow_spark_processing"]
+
+    assert dag.max_active_runs == 1
+
+    for task_id in [
+
+        "generate_large_data",
+
+        "run_spark_pipeline",
+
+        "validate_spark"
+
+    ]:
+
+        assert dag.get_task(task_id).pool == (
+
+            "bankflow_pipeline"
+
+        )
+
+
+def test_spark_python_exists():
+
+    python_path = (
+
+        PROJECT_ROOT
+
+        / ".spark-venv"
+
+        / "bin"
+
+        / "python"
+
+    )
+
+    assert python_path.is_file()

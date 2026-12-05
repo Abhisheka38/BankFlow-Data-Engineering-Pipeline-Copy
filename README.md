@@ -403,3 +403,94 @@ python -m pytest orchestration/tests/ -v
 ![DAG Tests](docs/evidence/day09_dag_tests.png)
 
 Detailed documentation: [Day 9 – Apache Airflow Orchestration](docs/day09_airflow_orchestration.md)
+
+## Day 10 – Apache Spark and PySpark
+
+Extended BankFlow with a Spark-based data processing pipeline to support larger synthetic banking transaction datasets and partition-based analytical processing.
+
+### Spark Processing Features
+
+- Configurable large-scale synthetic transaction generation
+- Explicit Spark DataFrame schemas
+- Fixed-precision financial data processing
+- Data cleaning and business rule validation
+- Broadcast joins and reference validation
+- Rejected record quarantine
+- Spark SQL and window functions
+- Partitioned Parquet storage
+- Adaptive query execution
+- DataFrame caching and persistence
+- Pandas vs PySpark performance benchmarking
+- Airflow-based Spark orchestration
+
+### Spark Data Marts
+
+| Data Mart | Description |
+|---|---|
+| Monthly Transaction Summary | Monthly credits, debits and net flow |
+| Branch Performance | Transaction volume and branch ranking |
+| Channel Performance | Channel-level transaction success metrics |
+| Account Transaction Summary | Account-level transaction analytics |
+| High-Value Transactions | Successful transactions above an illustrative threshold |
+
+### Installation
+
+```bash
+bash spark/scripts/setup_spark.sh
+source spark/scripts/spark_env.sh
+```
+
+### Generate Data
+
+```bash
+python -m src.spark.generate_large_data --rows 100000
+```
+
+### Execute Spark Pipeline
+
+```bash
+python -m src.spark.run_spark_pipeline
+python -m src.validation.validate_spark
+```
+
+### Performance Benchmark
+
+```bash
+python -m src.spark.benchmark --repeats 3
+```
+
+### Automated Testing
+
+```bash
+python -m pytest spark/tests/ -v
+```
+
+### Airflow Integration
+
+DAG ID: bankflow_spark_processing
+
+Generate Large Dataset → Spark Processing → Data Quality Validation
+
+### Implementation Evidence
+
+#### Spark Processing
+
+![Spark Pipeline](docs/evidence/day10_spark_pipeline.png)
+
+#### Data Quality Validation
+
+![Spark Validation](docs/evidence/day10_spark_validation.png)
+
+#### Performance Benchmarking
+
+![Benchmark](docs/evidence/day10_benchmark.png)
+
+#### Automated Testing
+
+![Spark Tests](docs/evidence/day10_spark_tests.png)
+
+#### Airflow Spark DAG
+
+![Spark DAG](docs/evidence/day10_spark_dag_success.png)
+
+Detailed documentation: [Day 10 – Apache Spark Processing](docs/day10_spark_processing.md)

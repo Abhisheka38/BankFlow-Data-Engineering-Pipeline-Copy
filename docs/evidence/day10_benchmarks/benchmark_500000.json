@@ -1,0 +1,20 @@
+{
+    "records": 500000,
+    "repeats": 3,
+    "pandas_median_seconds": 0.18891070900281193,
+    "spark_median_seconds": 0.3658754999996745,
+    "pandas_trial_seconds": [
+        0.20035183299478376,
+        0.18891070900281193,
+        0.1795726670025033
+    ],
+    "spark_trial_seconds": [
+        0.46942433300137054,
+        0.3658754999996745,
+        0.356903499996406
+    ],
+    "spark_startup_seconds": 4.585077541996725,
+    "results_match": true,
+    "spark_master": "local[2]",
+    "spark_version": "4.0.1"
+}

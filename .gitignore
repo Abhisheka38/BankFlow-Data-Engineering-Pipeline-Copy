@@ -276,3 +276,16 @@ airflow-webserver.pid
 airflow-scheduler.pid
 standalone_admin_password.txt
 simple_auth_manager_passwords.json.generated
+
+# Apache Spark environment
+.spark-venv/
+
+# Spark generated datasets
+data/spark/
+
+# Spark runtime files
+spark-warehouse/
+spark-events/
+spark-local/
+derby.log
+metastore_db/
